@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MILDREDADOS - System Calc (Purple Edition)</title>
+    <!-- Fonte Tecnológica/Moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Paleta Roxo, Lilás e Rosa Neon */
+            --bg-color: #05020a; /* Fundo quase preto com toque de roxo */
+            --card-bg: #13081a;  /* Roxo muito escuro */
+            --input-bg: #1f0f2b; /* Lilás escuro desaturado */
+            
+            --text-main: #f0e6ff;
+            --text-muted: #a89bb5;
+            
+            /* Cores Principais */
+            --neon-purple: #d500f9; /* Roxo Elétrico */
+            --neon-pink: #ff0080;   /* Rosa Choque */
+            --neon-lilac: #e040fb;  /* Lilás Brilhante */
+            
+            --glow: 0 0 15px rgba(213, 0, 249, 0.4);
+            --glow-pink: 0 0 15px rgba(255, 0, 128, 0.4);
+            
+            --border-color: #3d1e4d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+            /* Fundo sutil de grade roxa */
+            background-image: 
+                linear-gradient(rgba(19, 8, 26, 0.9), rgba(5, 2, 10, 1)),
+                linear-gradient(90deg, #2a1038 1px, transparent 1px),
+                linear-gradient(#2a1038 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
+        }
+
+        /* Container Principal */
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 800px;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(100, 0, 200, 0.15);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Linha superior degradê */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            box-shadow: var(--glow);
+        }
+
+        header { text-align: center; margin-bottom: 30px; }
+        
+        h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            
+            /* Efeito Gradiente no Texto */
+            background: linear-gradient(to right, var(--neon-lilac), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(213, 0, 249, 0.3);
+        }
+
+        .subtitle { 
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem; 
+            color: var(--text-muted); 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            margin-top: 5px;
+            border-bottom: 1px solid var(--border-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group { margin-bottom: 5px; }
+        .input-group.full { grid-column: span 2; }
+
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: var(--neon-lilac); 
+            font-size: 0.9rem; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-main);
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            font-family: 'Roboto Mono', monospace;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus { 
+            border-color: var(--neon-purple); 
+            box-shadow: 0 0 10px rgba(213, 0, 249, 0.2);
+            background: #251233;
+        }
+
+        /* Botão */
+        button {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: var(--neon-purple);
+            border: 2px solid var(--neon-purple);
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: var(--glow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            transition: 0.3s;
+            z-index: -1;
+        }
+
+        button:hover::before { width: 100%; }
+        
+        button:hover { 
+            color: #fff; 
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 25px rgba(213, 0, 249, 0.6);
+        }
+
+        /* Área de Resultados */
+        .results-area { 
+            margin-top: 40px; 
+            display: none; 
+            animation: fadeIn 0.5s ease; 
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .summary-cards { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px; 
+            margin-bottom: 25px; 
+        }
+
+        .card {
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .card:hover {
+            border-color: var(--neon-purple);
+            transform: translateY(-3px);
+            background: rgba(213, 0, 249, 0.05);
+        }
+
+        .card h3 { 
+            font-size: 0.75rem; 
+            color: var(--neon-lilac); 
+            margin-bottom: 5px; 
+            text-transform: uppercase;
+        }
+        
+        .card p { 
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            color: #fff; 
+            text-shadow: 0 0 5px rgba(255,255,255,0.3);
+        }
+
+        /* Tabela */
+        .table-container {
+            max-height: 400px;
+            overflow: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: #0f0514;
+        }
+
+        /* Scrollbar customizada roxa */
+        .table-container::-webkit-scrollbar { width: 8px; }
+        .table-container::-webkit-scrollbar-track { background: #0f0514; }
+        .table-container::-webkit-scrollbar-thumb { 
+            background: #3d1e4d; 
+            border-radius: 4px; 
+        }
+        .table-container::-webkit-scrollbar-thumb:hover { background: var(--neon-purple); }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 500px; }
+        
+        thead { 
+            background: #200a2e; 
+            color: var(--neon-pink); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1; 
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        th, td { 
+            padding: 12px; 
+            text-align: center; 
+            white-space: nowrap; 
+            border-bottom: 1px solid #2a1038;
+        }
+        
+        tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.02); }
+        tr:hover { background-color: rgba(213, 0, 249, 0.1); }
+
+        /* Utilitários de cor */
+        /* Verde neon mantido para lucro positivo, mas ajustado */
+        .txt-green { color: #00ffbf; font-weight: bold; text-shadow: 0 0 8px rgba(0, 255, 191, 0.3); }
+        
+        /* Rosa neon para o prejuízo/stop */
+        .txt-red { color: #ff0080; font-weight: bold; text-shadow: 0 0 8px rgba(255, 0, 128, 0.4); }
+        
+        .val-neutral { color: var(--text-muted); font-family: 'Roboto Mono', monospace; font-size: 0.9em; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .input-group.full { grid-column: span 1; }
+            .summary-cards { grid-template-columns: 1fr; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>MILDREDADOS</h1>
+            <div class="subtitle">System Analysis & Capital Management</div>
+        </header>
+
+        <div class="form-area">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>💰 Banca Inicial (R$)</label>
+                    <input type="number" id="initialCapital" placeholder="100.00" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>📅 Dias</label>
+                    <input type="number" id="days" placeholder="30" value="30">
+                </div>
+                <div class="input-group">
+                    <label>📈 Meta Diária (%)</label>
+                    <input type="number" id="dailyGoal" placeholder="5" value="5">
+                </div>
+                <div class="input-group">
+                    <label>🛡️ Stop Loss (%)</label>
+                    <input type="number" id="stopLoss" placeholder="10" value="10">
+                </div>
+                <div class="input-group full">
+                    <label>🎲 Gestão de Entrada</label>
+                    <select id="betDivisor">
+                        <option value="100">Conservador (1% da banca)</option>
+                        <option value="50">Moderado (2% da banca)</option>
+                        <option value="20">Agressivo (5% da banca)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button onclick="calculateCompound()">PROCESSAR DADOS</button>
+        </div>
+
+        <div class="results-area" id="resultsArea">
+            <div class="summary-cards">
+                <div class="card">
+                    <h3>Lucro Total</h3>
+                    <p id="totalProfit" class="txt-green">R$ 0,00</p>
+                </div>
+                <div class="card">
+                    <h3>Banca Final</h3>
+                    <p id="finalBalance">R$ 0,00</p>
+                </div>
+                <div class="card">
+                    <h3>Entrada Inicial</h3>
+                    <p id="initialBet">R$ 0,00</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="resultTable">
+                    <thead>
+                        <tr>
+                            <th>Dia</th>
+                            <th>Banca Início</th>
+                            <th>Entrada Sugerida</th>
+                            <th>Meta (Win)</th>
+                            <th>Stop Loss</th>
+                            <th>Banca Final</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Linhas geradas via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function calculateCompound() {
+            let capital = parseFloat(document.getElementById('initialCapital').value);
+            let days = parseInt(document.getElementById('days').value);
+            let goalPercent = parseFloat(document.getElementById('dailyGoal').value);
+            let stopLossPercent = parseFloat(document.getElementById('stopLoss').value);
+            let divisor = parseInt(document.getElementById('betDivisor').value);
+
+            if (isNaN(capital) || isNaN(days) || isNaN(goalPercent)) {
+                alert("ERRO: Parâmetros de entrada inválidos. Verifique os dados.");
+                return;
+            }
+
+            let tbody = document.querySelector("#resultTable tbody");
+            tbody.innerHTML = "";
+            
+            let currentBalance = capital;
+            let initialBalanceFixed = capital;
+            let firstBetRecommendation = 0;
+
+            for (let i = 1; i <= days; i++) {
+                let dailyProfit = currentBalance * (goalPercent / 100);
+                let dailyLossLimit = currentBalance * (stopLossPercent / 100);
+                let suggestedBet = currentBalance / divisor;
+                let endBalance = currentBalance + dailyProfit;
+
+                if (i === 1) firstBetRecommendation = suggestedBet;
+
+                let row = `
+                    <tr>
+                        <td><strong style="color:var(--neon-purple)">${i < 10 ? '0' + i : i}</strong></td>
+                        <td>${formatCurrency(currentBalance)}</td>
+                        <td class="val-neutral">${formatCurrency(suggestedBet)}</td>
+                        <td class="txt-green">+${formatCurrency(dailyProfit)}</td>
+                        <td class="txt-red">-${formatCurrency(dailyLossLimit)}</td>
+                        <td style="font-weight:bold; color:#fff">${formatCurrency(endBalance)}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+
+                currentBalance = endBalance;
+            }
+
+            document.getElementById('totalProfit').innerText = formatCurrency(currentBalance - initialBalanceFixed);
+            document.getElementById('finalBalance').innerText = formatCurrency(currentBalance);
+            document.getElementById('initialBet').innerText = formatCurrency(firstBetRecommendation);
+
+            document.getElementById('resultsArea').style.display = "block";
+        }
+    </script>
+</body>
+</html>
